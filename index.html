@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestion Pro</title>
+<style>
+:root{--navy:#102a4c;--tq:#0f9d9a;--gris:#f2f4f7;--trait:#dde3ea;--rouge:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--gris);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:12px 16px}nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+main{max-width:900px;margin:auto;padding:16px}h2{font-size:1.1rem}
+button{font:inherit;border:0;border-radius:8px;padding:7px 12px;background:var(--tq);color:#fff;cursor:pointer}
+button.s{background:#e4eaf1;color:var(--navy)}
+input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--trait);border-radius:8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi div,.l,#auth{background:#fff;border-radius:12px;padding:12px}.kpi b{display:block;font-size:1.3rem}
+.l{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;border-left:4px solid var(--tq)}
+.l.retard{border-color:var(--rouge)}.l small{display:block;color:#5a6b82}
+dialog{border:0;border-radius:14px;width:min(420px,94vw)}label{display:block;margin:8px 0}
+#auth{max-width:360px;margin:40px auto}[hidden]{display:none!important}
+</style></head><body>
+<header><strong>Gestion Pro – Traites & échéances</strong>
+<nav id="nav" hidden><button data-v="accueil">Tableau de bord</button><button data-v="traites">Mes traites</button><button data-v="paiements">Paiements</button><button class="s" id="out">Se déconnecter</button></nav></header>
+<main>
+<form id="auth" hidden><label>E-mail<input id="email" type="email" required></label>
+<label>Mot de passe<input id="mdp" type="password" minlength="6" required></label>
+<button>Se connecter</button> <button type="button" class="s" id="inscr">Créer un compte</button>
+<p><button type="button" class="s" id="oubli">Mot de passe oublié</button></p></form>
+<div id="vue"></div></main>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><div id="champs"></div>
+<button value="ok">Valider</button> <button value="non" class="s" formnovalidate>Fermer</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
