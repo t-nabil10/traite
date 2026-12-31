@@ -1,0 +1,16 @@
+# Secrets & fichiers locaux
+.env
+.env.local
+.env.*.local
+service-account*.json
+firebase-adminsdk*.json
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Systèmes / Éditeurs
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

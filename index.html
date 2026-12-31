@@ -1,39 +1,62 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gestion Pro</title>
-<style>
-:root{--navy:#102a4c;--tq:#0f9d9a;--gris:#f2f4f7;--trait:#dde3ea;--rouge:#b42318}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--gris);color:var(--navy)}
-header{background:var(--navy);color:#fff;padding:12px 16px}nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-main{max-width:900px;margin:auto;padding:16px}h2{font-size:1.1rem}
-button{font:inherit;border:0;border-radius:8px;padding:7px 12px;background:var(--tq);color:#fff;cursor:pointer}
-button.s{background:#e4eaf1;color:var(--navy)}
-input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--trait);border-radius:8px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.kpi div,.l,#auth{background:#fff;border-radius:12px;padding:12px}.kpi b{display:block;font-size:1.3rem}
-.l{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;border-left:4px solid var(--tq)}
-.l.retard{border-color:var(--rouge)}.l small{display:block;color:#5a6b82}
-dialog{border:0;border-radius:14px;width:min(420px,94vw)}label{display:block;margin:8px 0}
-#auth{max-width:360px;margin:40px auto}[hidden]{display:none!important}
-header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2;padding-top:calc(12px + env(safe-area-inset-top))}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:2;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-top:1px solid var(--trait);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:#5a6b82;font-size:.72rem;padding:6px 0;min-height:52px}
-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current]{color:var(--navy);background:#e0f3f2;font-weight:700}
-main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.l button{min-height:40px}input,select{font-size:16px}
-.barre{height:8px;border-radius:4px;background:var(--tq);margin:4px 0 12px}
-@media(max-width:600px){.l>div{width:100%}.l>div:last-child{display:flex;gap:6px}.l>div:last-child:empty{display:none}.l>div:last-child button{flex:1}}
-@media(min-width:700px){nav{position:static;display:flex;justify-content:center;gap:8px}nav button{flex-direction:row;min-height:0;font-size:.9rem;padding:8px 14px;gap:8px}main{padding-bottom:24px}}
-</style></head><body>
-<header><strong id="titre">Gestion Pro</strong><button class="s" id="out" hidden>Déconnexion</button></header>
-<nav id="nav" aria-label="Pages" hidden><button data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Accueil</span></button><button data-v="traites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>Traites</span></button><button data-v="paiements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Paiements</span></button><button data-v="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></button></nav>
-<main>
-<form id="auth" hidden><label>E-mail<input id="email" type="email" required></label>
-<label>Mot de passe<input id="mdp" type="password" minlength="6" required></label>
-<button>Se connecter</button> <button type="button" class="s" id="inscr">Créer un compte</button>
-<p><button type="button" class="s" id="oubli">Mot de passe oublié</button></p></form>
-<div id="vue"></div></main>
-<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><div id="champs"></div>
-<button value="ok">Valider</button> <button value="non" class="s" formnovalidate>Fermer</button></form></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Gestion Pro – Traites &amp; Échéances</title>
+    <meta
+      name="description"
+      content="Gestionnaire personnel moderne de traites, échéances mensuelles, paiements et rappels push synchronisés."
+    />
+
+    <!-- Couleurs & PWA -->
+    <meta name="theme-color" content="#0B1F3A" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gestion Pro" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/icon-180.png" />
+
+    <!-- Typographie Google Fonts (Plus Jakarta Sans + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feuilles de style modulaires -->
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="app-boot" role="status" aria-live="polite">
+        <img src="./assets/icons/icon-128.png" class="app-boot__logo" alt="Gestion Pro" />
+        <div class="spinner"></div>
+        <span class="text-sm text-muted fw-500">Chargement de Gestion Pro…</span>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:sans-serif;">
+        <h1>JavaScript requis</h1>
+        <p>Veuillez activer JavaScript pour utiliser Gestion Pro – Traites &amp; Échéances.</p>
+      </div>
+    </noscript>
+
+    <!-- Configuration publique frontend (Supabase URL + anon key & Firebase Web) -->
+    <script src="./config/config.js"></script>
+    <!-- Application modulaire ES Modules -->
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

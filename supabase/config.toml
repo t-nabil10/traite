@@ -1,0 +1,5 @@
+project_id = "gestion-pro-traites"
+
+[functions.send-reminders]
+# Vérification gérée dans la fonction via x-cron-secret OU JWT utilisateur pour les tests manuels
+verify_jwt = false

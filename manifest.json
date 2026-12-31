@@ -1,0 +1,46 @@
+{
+  "name": "Gestion Pro – Traites & Échéances",
+  "short_name": "Gestion Pro",
+  "description": "Gestionnaire personnel de traites, échéances mensuelles, paiements et rappels push synchronisés.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "./assets/icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tableau de bord",
+      "short_name": "Accueil",
+      "url": "./#/dashboard",
+      "icons": [{ "src": "./assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Mes traites",
+      "short_name": "Traites",
+      "url": "./#/traites",
+      "icons": [{ "src": "./assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Paiements",
+      "short_name": "Paiements",
+      "url": "./#/paiements",
+      "icons": [{ "src": "./assets/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ]
+}
