@@ -4,7 +4,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const dh = n => Number(n).toLocaleString('fr-MA', { minimumFractionDigits: 2 }) + ' DH';
 const jour = () => new Date().toLocaleDateString('en-CA');
 const fr = d => d.split('-').reverse().join('/');
-let T = [], E = [], P = [], vue = 'accueil';
+let T = [], E = [], P = [], vue = location.hash.slice(1);
 
 const ok = ({ data, error }) => { if (error) { alert('Erreur : ' + error.message); throw error; } return data; };
 async function tout(table) {
@@ -54,7 +54,24 @@ const ligneP = p => {
 };
 const liste = (a, f) => a.map(f).join('') || '<p>Rien à afficher pour le moment.</p>';
 
+const TITRES = { accueil: 'Tableau de bord', traites: 'Mes traites', paiements: 'Paiements', stats: 'Statistiques' };
+function stats() {
+  const payes = P.filter(p => !p.annule_le);
+  const bloc = (titre, cle) => {
+    const m = {};
+    payes.forEach(p => m[cle(p)] = (m[cle(p)] || 0) + Math.round(p.montant * 100));
+    const max = Math.max(...Object.values(m));
+    return `<h2>${titre}</h2>` + liste(Object.keys(m).sort().reverse(), k =>
+      `<div>${esc(k)} : <b>${dh(m[k] / 100)}</b><div class="barre" style="width:${m[k] / max * 100}%"></div></div>`);
+  };
+  return bloc('Par année', p => p.date_paiement.slice(0, 4))
+    + bloc('Par mois', p => p.date_paiement.slice(0, 7))
+    + bloc('Par traite', p => traite(E.find(e => e.id === p.echeance_id).traite_id).nom);
+}
 function afficher() {
+  if (!TITRES[vue]) vue = 'accueil';
+  $('#titre').textContent = TITRES[vue];
+  document.querySelectorAll('[data-v]').forEach(b => b.dataset.v === vue ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   const visibles = E.filter(e => actif(e.id) || !traite(e.traite_id).supprime_le);
   const mois = visibles.filter(e => e.date_echeance.startsWith(jour().slice(0, 7)) && !e.annulee);
   const retard = visibles.filter(e => statut(e) === 'En retard');
@@ -69,10 +86,11 @@ function afficher() {
      <h2>En retard</h2>${liste(retard, ligneE)}<h2>Échéances du mois</h2>${liste(mois, ligneE)}
      <h2>Prochaines échéances</h2>${liste(attente.slice(0, 8), ligneE)}<h2>Derniers paiements</h2>${liste(payes.slice(0, 5), ligneP)}`
   : vue === 'traites' ?
-    `<h2>Mes traites</h2>${btn('editer', '', 'Ajouter une traite')}${liste(mesT, t => ligne(t.nom,
+    `${btn('editer', '', 'Ajouter une traite')}${liste(mesT, t => ligne(t.nom,
       `${t.organisme}, ${dh(t.montant)} le ${t.jour} du mois, ${t.statut}. ${t.description || ''}`,
       btn('editer', t.id, 'Modifier', 's') + ' ' + btn('pause', t.id, t.statut === 'active' ? 'Suspendre' : 'Réactiver', 's') + ' ' + btn('suppr', t.id, 'Supprimer', 's')))}`
-  : `<h2>Historique des paiements</h2><p>Total payé : <b>${dh(somme(payes))}</b></p>${liste(P, ligneP)}`;
+  : vue === 'stats' ? stats()
+  : `<p>Total payé : <b>${dh(somme(payes))}</b></p>${liste(P, ligneP)}`;
 }
 
 const actions = {
@@ -108,7 +126,7 @@ const actions = {
 
 document.onclick = async ev => {
   const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.v) { vue = b.dataset.v; afficher(); }
+  if (b.dataset.v) location.hash = b.dataset.v;
   if (b.dataset.a) { await actions[b.dataset.a](b.dataset.id); await charger(); }
 };
 const id = () => ({ email: $('#email').value, password: $('#mdp').value });
@@ -117,7 +135,7 @@ $('#inscr').onclick = async () => { if ($('#auth').reportValidity()) { ok(await 
 $('#oubli').onclick = async () => { if ($('#email').reportValidity()) { ok(await db.auth.resetPasswordForEmail($('#email').value, { redirectTo: location.href })); alert('E-mail envoyé.'); } };
 $('#out').onclick = () => db.auth.signOut();
 db.auth.onAuthStateChange((evt, session) => setTimeout(async () => {
-  $('#auth').hidden = !!session; $('#nav').hidden = !session;
+  $('#auth').hidden = !!session; $('#nav').hidden = $('#out').hidden = !session;
   if (!session) { $('#vue').innerHTML = ''; return; }
   if (evt === 'PASSWORD_RECOVERY') {
     const v = await demander('Nouveau mot de passe', [['password', 'Mot de passe', 'password', '', 1]]);
@@ -126,3 +144,4 @@ db.auth.onAuthStateChange((evt, session) => setTimeout(async () => {
   if (evt !== 'TOKEN_REFRESHED') charger();
 }));
 window.addEventListener('focus', () => { if (!$('#nav').hidden && !$('#dlg').open) charger(); });
+window.onhashchange = () => { vue = location.hash.slice(1); if (!$('#nav').hidden) { afficher(); scrollTo(0, 0); } };

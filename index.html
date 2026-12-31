@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestion Pro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gestion Pro</title>
 <style>
 :root{--navy:#102a4c;--tq:#0f9d9a;--gris:#f2f4f7;--trait:#dde3ea;--rouge:#b42318}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--gris);color:var(--navy)}
@@ -14,9 +14,19 @@ input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--trait);b
 .l.retard{border-color:var(--rouge)}.l small{display:block;color:#5a6b82}
 dialog{border:0;border-radius:14px;width:min(420px,94vw)}label{display:block;margin:8px 0}
 #auth{max-width:360px;margin:40px auto}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2;padding-top:calc(12px + env(safe-area-inset-top))}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:2;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-top:1px solid var(--trait);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:#5a6b82;font-size:.72rem;padding:6px 0;min-height:52px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current]{color:var(--navy);background:#e0f3f2;font-weight:700}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.l button{min-height:40px}input,select{font-size:16px}
+.barre{height:8px;border-radius:4px;background:var(--tq);margin:4px 0 12px}
+@media(max-width:600px){.l>div{width:100%}.l>div:last-child{display:flex;gap:6px}.l>div:last-child:empty{display:none}.l>div:last-child button{flex:1}}
+@media(min-width:700px){nav{position:static;display:flex;justify-content:center;gap:8px}nav button{flex-direction:row;min-height:0;font-size:.9rem;padding:8px 14px;gap:8px}main{padding-bottom:24px}}
 </style></head><body>
-<header><strong>Gestion Pro – Traites & échéances</strong>
-<nav id="nav" hidden><button data-v="accueil">Tableau de bord</button><button data-v="traites">Mes traites</button><button data-v="paiements">Paiements</button><button class="s" id="out">Se déconnecter</button></nav></header>
+<header><strong id="titre">Gestion Pro</strong><button class="s" id="out" hidden>Déconnexion</button></header>
+<nav id="nav" aria-label="Pages" hidden><button data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Accueil</span></button><button data-v="traites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>Traites</span></button><button data-v="paiements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Paiements</span></button><button data-v="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></button></nav>
 <main>
 <form id="auth" hidden><label>E-mail<input id="email" type="email" required></label>
 <label>Mot de passe<input id="mdp" type="password" minlength="6" required></label>
